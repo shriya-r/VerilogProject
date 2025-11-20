@@ -25,22 +25,22 @@ module vga_bitchange(
 	input clk,
 	input bright,
 	input button,
-	input Sw0,
-	input Sw1,
-	input Sw2,
-	input Sw3,
-	input Sw4,
-	input Sw5,
-	input Sw6,
-	input Sw7,
-	input sw8,
-	input sw9,
-	input sw10,
-	input sw11,
-	input sw12,
-	input sw13,
-	input sw14,
-	input sw15,
+	input SW0,
+	input SW1,
+	input SW2,
+	input SW3,
+	input SW4,
+	input SW5,
+	input SW6,
+	input SW7,
+	input SW8,
+	input SW9,
+	input SW10,
+	input SW11,
+	input SW12,
+	input SW13,
+	input SW14,
+	input SW15,
 	input [9:0] hCount, vCount,
 	output reg [11:0] rgb,
 	output reg [15:0] score
@@ -92,7 +92,7 @@ module vga_bitchange(
 	 else if (Grid == 1)
 	   begin
 		rgb = BLACK; // grid
-        if ((Sw0 == 1))
+        if ((SW0 == 1))
            rgb = BLUE;
        end
 	 else

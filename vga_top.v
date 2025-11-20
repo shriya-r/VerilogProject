@@ -51,7 +51,9 @@ module vga_top(
 	wire [3:0] anode;
 	wire [11:0] rgb;
 	display_controller dc(.clk(ClkPort), .hSync(hSync), .vSync(vSync), .bright(bright), .hCount(hc), .vCount(vc));
-	vga_bitchange vbc(.clk(ClkPort), .bright(bright), .button(BtnU), .hCount(hc), .vCount(vc), .rgb(rgb), .score(score));
+	vga_bitchange vbc(.clk(ClkPort), .bright(bright), .button(BtnU), .SW1(Sw1), .SW2(Sw2), .SW3(Sw3), .SW4(Sw4), 
+	.SW5(Sw5), .SW6(Sw6), .SW7(Sw7), .SW8(sw8), .SW9(sw9), .SW10(sw10), .SW11(sw11), .SW12(sw12), .SW13(sw13), .SW14(sw14), 
+	.SW15(sw15), .SW0(Sw0), .hCount(hc), .vCount(vc), .rgb(rgb), .score(score));
 	counter cnt(.clk(ClkPort), .displayNumber(score), .anode(anode), .ssdOut(ssdOut));
 	
 	assign Dp = 1;
