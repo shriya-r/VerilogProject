@@ -87,6 +87,15 @@ module vga_bitchange(
 		PickSquare = 1;
 	end
 	
+	wire [4:0] switch_selected =
+		SW0 ? 5'd1 : SW1 ? 5'd2 : SW2 ? 5'd3 : SW3 ? 5'd4 : SW4 ? 5'd5 :
+		SW5 ? 5'd6 : SW6 ? 5'd7 : SW7 ? 5'd8 : SW8 ? 5'd9 : SW9 ? 5'd1 :
+		SW10 ? 5'd11 : SW11 ? 5'd12 : SW12 ? 5'd13 : SW13 ? 5'd14 : SW14 ? 5'd15 :
+		SW15 ? 5'd16 : 5'd0;
+
+	always @(posedge clk) begin
+		Selected <= switch_selected;
+	end
 	
 	always@ (*) // paint a BLUE box on a red background
      if (~bright)
@@ -96,93 +105,73 @@ module vga_bitchange(
 	 else if (Grid == 1)
 	   begin
 		rgb = BLACK; // grid
-        if (SW0 && Square1 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+        if (Square1 && Selected == 5'd1)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd1;
 		   end
-		else if (SW1 && Square2 && !SW0 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+		else if (Square2 && Selected == 5'd2)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd2;
 		   end
-		else if (SW2 && Square3 && !SW0 && !SW1 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+		else if (Square3 && Selected == 5'd3)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd3;
 		   end
-		else if (SW3 && Square4 && !SW0 && !SW1 && !SW2 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+		else if (Square4 && Selected == 5'd4)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd4;
 		   end
-		else if (SW4 && Square5 && !SW0 && !SW1 && !SW2 && !SW3 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+		else if (Square5 && Selected == 5'd5)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd5;
 		   end
-		else if (SW5 && Square6 && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+		else if (Square6 && Selected == 5'd6)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd6;
 		   end
-		else if (SW6 && Square7 && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+		else if (Square7 && Selected == 5'd7)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd7;
 		   end
-		else if (SW7 && Square8 && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+		else if (Square8 && Selected == 5'd8)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd8;
 		   end
-		else if (SW8 && Square9 && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+		else if (Square9 && Selected == 5'd9)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd9;
 		   end
-		else if (SW9 && Square10 && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+		else if (Square10 && Selected == 5'd10)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd10;
 		   end
-		else if (SW10 && Square11 && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+		else if (Square11 && Selected == 5'd11)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd11;
 		   end
-		else if (SW11 && Square12 && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW12 && !SW13 && !SW14 && !SW15)
+		else if (Square12 && Selected == 5'd12)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd12;
 		   end
-		else if (SW12 && Square13 && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW13 && !SW14 && !SW15)
+		else if (Square13 && Selected == 5'd13)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd13;
 		   end
-		else if (SW13 && Square14 && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW14 && !SW15)
+		else if (Square14 && Selected == 5'd14)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd14;
 		   end
-		else if (SW14 && Square15 && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW15)
+		else if (Square15 && Selected == 5'd15)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd15;
 		   end
-		else if (SW15 && Square16 && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14)
+		else if (Square16 && Selected == 5'd16)
            begin
 		   rgb = BLUE;
-		   Selected = 5'd16;
 		   end
-		else
-		   Selected = 0;
-		
        end
 	 else
 		rgb = PURPLE; // background color
-
 	
 	always@ (posedge clk)
 		begin
@@ -211,24 +200,27 @@ module vga_bitchange(
 			end
 		end
 
-	always@ (posedge clk)
-		if ((reset == 1'b0) && (MoleSquare == Selected)) // DEBUG: Determine whether MoleSquare == Selected will work
-			begin
-			score = score + 16'd1;
-			reset = 1'b1;
-			PickSquare = 1;
-			end
-		else if ((reset == 1'b0) && (MoleSquare != Selected))
-			begin
-			reset = 1'b1;
-			score = score + 16'd5; // CHANGE THIS LATER, ONLY FOR DEBUGGING
-			PickSquare = 1;
-			end
-		else if (Selected == 0)
-			begin
-			reset = 1'b0;
-			PickSquare = 0;
-			end
+	always @ (posedge clk) begin
+	score = Selected;
+    if (~reset)
+	begin
+        //if (MoleSquare == Selected)
+		//begin
+            //score = score + 16'd1;
+        //end
+		//else if (MoleSquare != Selected)
+		//begin
+            //score = score + 16'd5; // CHANGE THIS TO BE CORRECT LATER, AFTER USING THESE VALUES FOR DEBUGGING!!!
+        //end
+        reset = 1'b1;
+        PickSquare = 1;
+    end
+	else if (Selected == 0)
+	begin
+        reset = 1'b0;
+        PickSquare = 0;
+    end
+end
 
 	assign Grid = (Square1 || Square2 || Square3 || Square4 || Square5 || Square6 || Square7 || Square8 || Square9 || 
 					Square10 || Square11 || Square12 || Square13 || Square14 || Square15 || Square16) ? 1 : 0;
