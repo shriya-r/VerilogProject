@@ -92,8 +92,39 @@ module vga_bitchange(
 	 else if (Grid == 1)
 	   begin
 		rgb = BLACK; // grid
-        if ((SW0 == 1))
+        if ((SW0 == 1) && (Square1 == 1) && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
            rgb = BLUE;
+		if ((SW1 == 1) && (Square2 == 1) && !SW0 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+           rgb = BLUE;
+		if ((SW2 == 1) && (Square3 == 1) && !SW0 && !SW1 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+           rgb = BLUE;
+		if ((SW3 == 1) && (Square4 == 1) && !SW0 && !SW1 && !SW2 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+           rgb = BLUE;
+		if ((SW4 == 1) && (Square5 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+           rgb = BLUE;
+		if ((SW5 == 1) && (Square6 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+           rgb = BLUE;
+		if ((SW6 == 1) && (Square7 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+           rgb = BLUE;
+		if ((SW7 == 1) && (Square8 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+           rgb = BLUE;
+		if ((SW8 == 1) && (Square9 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+           rgb = BLUE;
+		if ((SW9 == 1) && (Square10 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+           rgb = BLUE;
+		if ((SW10 == 1) && (Square11 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
+           rgb = BLUE;
+		if ((SW11 == 1) && (Square12 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW12 && !SW13 && !SW14 && !SW15)
+           rgb = BLUE;
+		if ((SW12 == 1) && (Square13 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW13 && !SW14 && !SW15)
+           rgb = BLUE;
+		if ((SW13 == 1) && (Square14 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW14 && !SW15)
+           rgb = BLUE;
+		if ((SW14 == 1) && (Square15 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW15)
+           rgb = BLUE;
+		if ((SW15 == 1) && (Square16 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14)
+           rgb = BLUE;
+		
        end
 	 else
 		rgb = PURPLE; // background color
