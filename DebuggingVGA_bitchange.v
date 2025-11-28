@@ -93,15 +93,9 @@ module vga_bitchange(
 		SW10 ? 5'd11 : SW11 ? 5'd12 : SW12 ? 5'd13 : SW13 ? 5'd14 : SW14 ? 5'd15 :
 		SW15 ? 5'd16 : 5'd0;
 
-	always @(posedge clk) begin
-		Selected <= switch_selected;
-	end
-	
 	always@ (*) // paint a BLUE box on a red background
      if (~bright)
 		rgb = BLACK; // force black if not bright
-	 else if (Mole == 1) // mole color
-		rgb = RED;
 	 else if (Grid == 1)
 	   begin
 		rgb = BLACK; // grid
@@ -170,47 +164,57 @@ module vga_bitchange(
 		   rgb = BLUE;
 		   end
        end
+	 else if (Mole == 1) // mole color
+		rgb = RED;
 	 else
 		rgb = PURPLE; // background color
 	
-	always @(posedge clk) begin
-    Selected <= switch_selected;
-    if (PickSquare)
+	reg [3:0] random_num = 4'b1011;
+	always @(posedge clk)
 	begin
-        MoleSquare <= ($random % 16) + 5'd1;
-        case (MoleSquare)
-            5'd1:  {MoleX, MoleY} <= {278,  60};
-            5'd2:  {MoleX, MoleY} <= {395,  60};
-            5'd3:  {MoleX, MoleY} <= {512,  60};
-            5'd4:  {MoleX, MoleY} <= {629,  60};
-            5'd5:  {MoleX, MoleY} <= {278, 177};
-            5'd6:  {MoleX, MoleY} <= {395, 177};
-            5'd7:  {MoleX, MoleY} <= {512, 177};
-            5'd8:  {MoleX, MoleY} <= {629, 177};
-            5'd9:  {MoleX, MoleY} <= {278, 294};
-            5'd10: {MoleX, MoleY} <= {395, 294};
-            5'd11: {MoleX, MoleY} <= {512, 294};
-            5'd12: {MoleX, MoleY} <= {629, 294};
-            5'd13: {MoleX, MoleY} <= {278, 411};
-            5'd14: {MoleX, MoleY} <= {395, 411};
-            5'd15: {MoleX, MoleY} <= {512, 411};
-            5'd16: {MoleX, MoleY} <= {629, 411};
-        endcase
-        PickSquare <= 0;
-        reset <= 1;
-    end
+		random_num <= {random_num[2:0], random_num[3] ^ random_num[2]};
+	end
 
-    else if (!reset && Selected == MoleSquare && button)
+	always @(posedge clk)
 	begin
-        score <= score + 1;
-		PickSquare <= 1;
-        reset <= 1;
-    end
-    else if (Selected == 0)
-	begin
-        reset <= 0;
-    end
-end
+		Selected <= switch_selected;
+		if (PickSquare)
+		begin
+			MoleSquare = random_num + 1;
+			score = MoleSquare;
+			case (MoleSquare)
+				5'd1:  {MoleX, MoleY} = {278, 60};
+				5'd2:  {MoleX, MoleY} = {395, 60};
+				5'd3:  {MoleX, MoleY} = {512, 60};
+				5'd4:  {MoleX, MoleY} = {629, 60};
+				5'd5:  {MoleX, MoleY} = {278, 177};
+				5'd6:  {MoleX, MoleY} = {395, 177};
+				5'd7:  {MoleX, MoleY} = {512, 177};
+				5'd8:  {MoleX, MoleY} = {629, 177};
+				5'd9:  {MoleX, MoleY} = {278, 294};
+				5'd10: {MoleX, MoleY} = {395, 294};
+				5'd11: {MoleX, MoleY} = {512, 294};
+				5'd12: {MoleX, MoleY} = {629, 294};
+				5'd13: {MoleX, MoleY} = {278, 411};
+				5'd14: {MoleX, MoleY} = {395, 411};
+				5'd15: {MoleX, MoleY} = {512, 411};
+				5'd16: {MoleX, MoleY} = {629, 411};
+			endcase
+			PickSquare <= 0;
+			reset <= 1;
+		end
+
+		else if (!reset && Selected == MoleSquare && button)
+		begin
+			//score <= score + 1;
+			PickSquare <= 1;
+			reset <= 1;
+		end
+		else if (Selected == 0)
+		begin
+			reset <= 0;
+		end
+	end
 
 
 	assign Grid = (Square1 || Square2 || Square3 || Square4 || Square5 || Square6 || Square7 || Square8 || Square9 || 
