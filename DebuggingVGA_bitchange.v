@@ -173,50 +173,45 @@ module vga_bitchange(
 	 else
 		rgb = PURPLE; // background color
 	
-	always@ (posedge clk)
-		begin
-		if (PickSquare == 1)
-			begin
-			MoleSquare = $random % 16 + 1; // DEBUG: Find out what this is equal to
-			case (MoleSquare)
-				5'd1: {MoleX, MoleY} = {10'd278, 10'd60};
-				5'd2: {MoleX, MoleY} = {10'd395, 10'd60};
-				5'd3: {MoleX, MoleY} = {10'd512, 10'd60};
-				5'd4: {MoleX, MoleY} = {10'd629, 10'd60};
-				5'd5: {MoleX, MoleY} = {10'd278, 10'd177};
-				5'd6: {MoleX, MoleY} = {10'd395, 10'd177};
-				5'd7: {MoleX, MoleY} = {10'd512, 10'd177};
-				5'd8: {MoleX, MoleY} = {10'd629, 10'd177};
-				5'd9: {MoleX, MoleY} = {10'd278, 10'd294};
-				5'd10: {MoleX, MoleY} = {10'd395, 10'd294};
-				5'd11: {MoleX, MoleY} = {10'd512, 10'd294};
-				5'd12: {MoleX, MoleY} = {10'd629, 10'd294};
-				5'd13: {MoleX, MoleY} = {10'd278, 10'd411};
-				5'd14: {MoleX, MoleY} = {10'd395, 10'd411};
-				5'd15: {MoleX, MoleY} = {10'd512, 10'd411};
-				5'd16: {MoleX, MoleY} = {10'd629, 10'd411};
-				default: {MoleX, MoleY} = {10'd395, 10'd294};
-			endcase
-			end
-		end
-
-	always @ (posedge clk)
+	always @(posedge clk) begin
+    Selected <= switch_selected;
+    if (PickSquare)
 	begin
-		if (~reset)
-		begin
-			if (MoleSquare == Selected)
-			begin
-				score <= score + 16'd1;
-			end
-			reset = 1'b1;
-			PickSquare = 1;
-		end
-		else if (Selected == 0)
-		begin
-			reset = 1'b0;
-			//PickSquare = 0;
-		end
-	end
+        MoleSquare <= ($random % 16) + 5'd1;
+        case (MoleSquare)
+            5'd1:  {MoleX, MoleY} <= {278,  60};
+            5'd2:  {MoleX, MoleY} <= {395,  60};
+            5'd3:  {MoleX, MoleY} <= {512,  60};
+            5'd4:  {MoleX, MoleY} <= {629,  60};
+            5'd5:  {MoleX, MoleY} <= {278, 177};
+            5'd6:  {MoleX, MoleY} <= {395, 177};
+            5'd7:  {MoleX, MoleY} <= {512, 177};
+            5'd8:  {MoleX, MoleY} <= {629, 177};
+            5'd9:  {MoleX, MoleY} <= {278, 294};
+            5'd10: {MoleX, MoleY} <= {395, 294};
+            5'd11: {MoleX, MoleY} <= {512, 294};
+            5'd12: {MoleX, MoleY} <= {629, 294};
+            5'd13: {MoleX, MoleY} <= {278, 411};
+            5'd14: {MoleX, MoleY} <= {395, 411};
+            5'd15: {MoleX, MoleY} <= {512, 411};
+            5'd16: {MoleX, MoleY} <= {629, 411};
+        endcase
+        PickSquare <= 0;
+        reset <= 1;
+    end
+
+    else if (!reset && Selected == MoleSquare && button)
+	begin
+        score <= score + 1;
+		PickSquare <= 1;
+        reset <= 1;
+    end
+    else if (Selected == 0)
+	begin
+        reset <= 0;
+    end
+end
+
 
 	assign Grid = (Square1 || Square2 || Square3 || Square4 || Square5 || Square6 || Square7 || Square8 || Square9 || 
 					Square10 || Square11 || Square12 || Square13 || Square14 || Square15 || Square16) ? 1 : 0;
