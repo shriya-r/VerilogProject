@@ -201,14 +201,13 @@ module vga_bitchange(
 				5'd15: {MoleX, MoleY} = {10'd512, 10'd411};
 				5'd16: {MoleX, MoleY} = {10'd629, 10'd411};
 			endcase
-			score = MoleX;
 			PickSquare <= 0;
 			reset <= 1;
 		end
 
 		else if (!reset && Selected == MoleSquare && button)
 		begin
-			//score <= score + 1;
+			score <= score + 1;
 			PickSquare <= 1;
 			reset <= 1;
 		end
