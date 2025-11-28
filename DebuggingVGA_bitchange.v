@@ -82,14 +82,14 @@ module vga_bitchange(
 	reg[49:0] MoleSpeed; 
 
 	initial begin
-		score = 15'd0;
+		score = 16'd0;
 		reset = 1'b0;
 		PickSquare = 1;
 	end
 	
 	wire [4:0] switch_selected =
 		SW0 ? 5'd1 : SW1 ? 5'd2 : SW2 ? 5'd3 : SW3 ? 5'd4 : SW4 ? 5'd5 :
-		SW5 ? 5'd6 : SW6 ? 5'd7 : SW7 ? 5'd8 : SW8 ? 5'd9 : SW9 ? 5'd1 :
+		SW5 ? 5'd6 : SW6 ? 5'd7 : SW7 ? 5'd8 : SW8 ? 5'd9 : SW9 ? 5'd10 :
 		SW10 ? 5'd11 : SW11 ? 5'd12 : SW12 ? 5'd13 : SW13 ? 5'd14 : SW14 ? 5'd15 :
 		SW15 ? 5'd16 : 5'd0;
 
@@ -200,27 +200,23 @@ module vga_bitchange(
 			end
 		end
 
-	always @ (posedge clk) begin
-	score = Selected;
-    if (~reset)
+	always @ (posedge clk)
 	begin
-        //if (MoleSquare == Selected)
-		//begin
-            //score = score + 16'd1;
-        //end
-		//else if (MoleSquare != Selected)
-		//begin
-            //score = score + 16'd5; // CHANGE THIS TO BE CORRECT LATER, AFTER USING THESE VALUES FOR DEBUGGING!!!
-        //end
-        reset = 1'b1;
-        PickSquare = 1;
-    end
-	else if (Selected == 0)
-	begin
-        reset = 1'b0;
-        PickSquare = 0;
-    end
-end
+		if (~reset)
+		begin
+			if (MoleSquare == Selected)
+			begin
+				score <= score + 16'd1;
+			end
+			reset = 1'b1;
+			PickSquare = 1;
+		end
+		else if (Selected == 0)
+		begin
+			reset = 1'b0;
+			//PickSquare = 0;
+		end
+	end
 
 	assign Grid = (Square1 || Square2 || Square3 || Square4 || Square5 || Square6 || Square7 || Square8 || Square9 || 
 					Square10 || Square11 || Square12 || Square13 || Square14 || Square15 || Square16) ? 1 : 0;
