@@ -85,6 +85,8 @@ module vga_bitchange(
 		score = 16'd0;
 		reset = 1'b0;
 		PickSquare = 1;
+		MoleX = 278;
+		MoleY = 60;
 	end
 	
 	wire [4:0] switch_selected =
@@ -96,6 +98,8 @@ module vga_bitchange(
 	always@ (*) // paint a BLUE box on a red background
      if (~bright)
 		rgb = BLACK; // force black if not bright
+	 else if (Mole == 1) // mole color
+		rgb = RED;
 	 else if (Grid == 1)
 	   begin
 		rgb = BLACK; // grid
@@ -164,8 +168,6 @@ module vga_bitchange(
 		   rgb = BLUE;
 		   end
        end
-	 else if (Mole == 1) // mole color
-		rgb = RED;
 	 else
 		rgb = PURPLE; // background color
 	
@@ -181,25 +183,25 @@ module vga_bitchange(
 		if (PickSquare)
 		begin
 			MoleSquare = random_num + 1;
-			score = MoleSquare;
 			case (MoleSquare)
-				5'd1:  {MoleX, MoleY} = {278, 60};
-				5'd2:  {MoleX, MoleY} = {395, 60};
-				5'd3:  {MoleX, MoleY} = {512, 60};
-				5'd4:  {MoleX, MoleY} = {629, 60};
-				5'd5:  {MoleX, MoleY} = {278, 177};
-				5'd6:  {MoleX, MoleY} = {395, 177};
-				5'd7:  {MoleX, MoleY} = {512, 177};
-				5'd8:  {MoleX, MoleY} = {629, 177};
-				5'd9:  {MoleX, MoleY} = {278, 294};
-				5'd10: {MoleX, MoleY} = {395, 294};
-				5'd11: {MoleX, MoleY} = {512, 294};
-				5'd12: {MoleX, MoleY} = {629, 294};
-				5'd13: {MoleX, MoleY} = {278, 411};
-				5'd14: {MoleX, MoleY} = {395, 411};
-				5'd15: {MoleX, MoleY} = {512, 411};
-				5'd16: {MoleX, MoleY} = {629, 411};
+				5'd1:  {MoleX, MoleY} = {10'd278, 10'd60};
+				5'd2:  {MoleX, MoleY} = {10'd395, 10'd60};
+				5'd3:  {MoleX, MoleY} = {10'd512, 10'd60};
+				5'd4:  {MoleX, MoleY} = {10'd629, 10'd60};
+				5'd5:  {MoleX, MoleY} = {10'd278, 10'd177};
+				5'd6:  {MoleX, MoleY} = {10'd395, 10'd177};
+				5'd7:  {MoleX, MoleY} = {10'd512, 10'd177};
+				5'd8:  {MoleX, MoleY} = {10'd629, 10'd177};
+				5'd9:  {MoleX, MoleY} = {10'd278, 10'd294};
+				5'd10: {MoleX, MoleY} = {10'd395, 10'd294};
+				5'd11: {MoleX, MoleY} = {10'd512, 10'd294};
+				5'd12: {MoleX, MoleY} = {10'd629, 10'd294};
+				5'd13: {MoleX, MoleY} = {10'd278, 10'd411};
+				5'd14: {MoleX, MoleY} = {10'd395, 10'd411};
+				5'd15: {MoleX, MoleY} = {10'd512, 10'd411};
+				5'd16: {MoleX, MoleY} = {10'd629, 10'd411};
 			endcase
+			score = MoleX;
 			PickSquare <= 0;
 			reset <= 1;
 		end
