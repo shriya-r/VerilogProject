@@ -55,7 +55,11 @@ module vga_bitchange(
 	wire Grid;
 	wire Mole;
 	
+	wire Confetti;
+	
 	reg Done;
+	
+	reg Win;
 	
 	wire Square1;
 	wire Square2;
@@ -81,7 +85,8 @@ module vga_bitchange(
 	reg reset;
 	reg[9:0] MoleY;
 	reg[9:0] MoleX;
-	reg[49:0] MoleSpeed; 
+	reg[49:0] Confetti_speed; 
+	reg[9:0] ConfettiY;
 	
 	reg[4:0] count_Mole;
 
@@ -93,6 +98,8 @@ module vga_bitchange(
 		MoleY = 60;
 		count_Mole = 0;
 		Done = 0;
+		ConfettiY = 60;
+		Win = 0;
 	end
 	
 	wire [4:0] switch_selected =
@@ -177,7 +184,11 @@ module vga_bitchange(
        end
 	 else
 		rgb = PURPLE; // background color
-	 if (Done && Grid)
+	 if (Confetti && Done && !Win)
+		rgb = PURPLE;
+	 if (Confetti && Done && Win)
+		rgb = BLUE;
+	 if (Done && Grid && !Confetti)
 		rgb = PURPLE;
 	end
 	
@@ -217,8 +228,8 @@ module vga_bitchange(
 
 		else if (!reset && Selected == MoleSquare && button && !Done)
 		begin
-			score <= score + 1;
-			count_Mole <= count_Mole + 1;
+			score = score + 1;
+			count_Mole = count_Mole + 1;
 			PickSquare <= 1;
 			reset <= 1;
 		end
@@ -226,7 +237,7 @@ module vga_bitchange(
 		begin
 			PickSquare <= 1;
 			reset <= 1;
-			count_Mole <= count_Mole + 1;
+			count_Mole = count_Mole + 1;
 		end
 		else if (Selected == 0)
 		begin
@@ -235,12 +246,27 @@ module vga_bitchange(
 		if (count_Mole == 25)
 		begin
 			Done <= 1;
+			if (score > 20)
+			Win <= 1;
+			begin
+				Confetti_speed = Confetti_speed + 50'd1;
+				if (Confetti_speed >= 50'd500000)
+				begin
+					ConfettiY = ConfettiY + 10'd1;
+					Confetti_speed = 50'd0;
+					if (ConfettiY == 10'd779)
+					begin
+						ConfettiY = 10'd0;
+					end
+				end
+			end
 		end
 		if (Done && button && !reset)
 		begin
 			Done <= 0;
 			score <= 0;
 			count_Mole <= 0;
+			Win <= 0;
 		end
 	end
 
@@ -267,5 +293,15 @@ module vga_bitchange(
 	
 	assign Mole = ((hCount >= MoleX) && (hCount <= MoleX + 10'd40)) &&
 				   ((vCount >= MoleY) && (vCount <= MoleY + 10'd40)) ? 1 : 0;
+	
+	assign Confetti = (((hCount >= 10'd228) && (hCount <= 10'd238)) || ((hCount >= 10'd268) && (hCount <= 10'd278)) ||
+				   ((hCount >= 10'd308) && (hCount <= 10'd318)) || ((hCount >= 10'd348) && (hCount <= 10'd358)) ||
+				   ((hCount >= 10'd388) && (hCount <= 10'd398)) || ((hCount >= 10'd428) && (hCount <= 10'd438)) ||
+				   ((hCount >= 10'd478) && (hCount <= 10'd488)) || ((hCount >= 10'd518) && (hCount <= 10'd528)) ||
+				   ((hCount >= 10'd558) && (hCount <= 10'd568)) || ((hCount >= 10'd598) && (hCount <= 10'd608)) ||
+				   ((hCount >= 10'd638) && (hCount <= 10'd648)) || ((hCount >= 10'd678) && (hCount <= 10'd688))) &&
+				   (((vCount >= ConfettiY) && (vCount <= ConfettiY + 10'd20)) || ((vCount >= ConfettiY + 10'd100) && (vCount<= ConfettiY + 10'd120)) ||
+				   ((vCount >= ConfettiY + 10'd200) && (vCount <= ConfettiY + 10'd220)) ||
+				   ((vCount >= ConfettiY + 10'd300) && (vCount <= ConfettiY + 10'd320))) ? 1 : 0;
 	
 endmodule
