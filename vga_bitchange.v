@@ -51,6 +51,9 @@ module vga_bitchange(
 	parameter RED   = 12'b0111_0000_0000;
 	parameter PURPLE = 12'b0111_0000_1111;
 	parameter DARKBLUE = 12'b0000_0000_1111;
+	
+	reg [31:0] timeout_counter;
+	parameter TIMEOUT_VALUE = 32'd500000000;
 
 	wire Grid;
 	wire Mole;
@@ -96,10 +99,10 @@ module vga_bitchange(
 		PickSquare = 1;
 		MoleX = 278;
 		MoleY = 60;
-		count_Mole = 0;
-		Done = 0;
+		count_Mole = 1;
+		Done = 1;
 		ConfettiY = 60;
-		Win = 0;
+		Win = 1;
 	end
 	
 	wire [4:0] switch_selected =
@@ -224,29 +227,44 @@ module vga_bitchange(
 			endcase
 			PickSquare <= 0;
 			reset <= 1;
+			timeout_counter <= 0;
 		end
 
 		else if (!reset && Selected == MoleSquare && button && !Done)
 		begin
-			score = score + 1;
-			count_Mole = count_Mole + 1;
+			score <= score + 1;
+			count_Mole <= count_Mole + 1;
 			PickSquare <= 1;
 			reset <= 1;
+			timeout_counter <= 0;
 		end
 		else if (!reset && Selected != MoleSquare && button && !Done && (Selected != 0))
 		begin
 			PickSquare <= 1;
 			reset <= 1;
-			count_Mole = count_Mole + 1;
+			count_Mole <= count_Mole + 1;
+			timeout_counter <= 0;
 		end
 		else if (Selected == 0)
 		begin
 			reset <= 0;
 		end
+		if (!Done && !reset)
+		begin
+			if (timeout_counter >= TIMEOUT_VALUE)
+			begin
+				count_Mole <= count_Mole + 1;
+				PickSquare <= 1;
+				reset <= 1;
+				timeout_counter <= 0;
+			end
+			else
+				timeout_counter <= timeout_counter + 1;
+		end
 		if (count_Mole == 25)
 		begin
-			Done <= 1;
-			if (score > 20)
+			Done = 1;
+			if (score >= 20)
 			Win <= 1;
 			begin
 				Confetti_speed = Confetti_speed + 50'd1;
