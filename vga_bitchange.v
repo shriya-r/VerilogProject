@@ -50,10 +50,12 @@ module vga_bitchange(
 	parameter BLUE = 12'b0011_1111_1111;
 	parameter RED   = 12'b0111_0000_0000;
 	parameter PURPLE = 12'b0111_0000_1111;
-	//parameter BLUE = 12'b0000_0000_1111;
+	parameter DARKBLUE = 12'b0000_0000_1111;
 
 	wire Grid;
 	wire Mole;
+	
+	reg Done;
 	
 	wire Square1;
 	wire Square2;
@@ -72,19 +74,35 @@ module vga_bitchange(
 	wire Square15;
 	wire Square16;
 	
+	reg[1:0] PickSquare;
+	reg[4:0] Selected;
+	reg[4:0] MoleSquare;
 	
 	reg reset;
 	reg[9:0] MoleY;
+	reg[9:0] MoleX;
 	reg[49:0] MoleSpeed; 
+	
+	reg[4:0] count_Mole;
 
 	initial begin
-		MoleY = 10'd320;
-		score = 15'd0;
+		score = 16'd0;
 		reset = 1'b0;
+		PickSquare = 1;
+		MoleX = 278;
+		MoleY = 60;
+		count_Mole = 0;
+		Done = 0;
 	end
 	
-	
+	wire [4:0] switch_selected =
+		SW0 ? 5'd1 : SW1 ? 5'd2 : SW2 ? 5'd3 : SW3 ? 5'd4 : SW4 ? 5'd5 :
+		SW5 ? 5'd6 : SW6 ? 5'd7 : SW7 ? 5'd8 : SW8 ? 5'd9 : SW9 ? 5'd10 :
+		SW10 ? 5'd11 : SW11 ? 5'd12 : SW12 ? 5'd13 : SW13 ? 5'd14 : SW14 ? 5'd15 :
+		SW15 ? 5'd16 : 5'd0;
+
 	always@ (*) // paint a BLUE box on a red background
+	begin
      if (~bright)
 		rgb = BLACK; // force black if not bright
 	 else if (Mole == 1) // mole color
@@ -92,68 +110,140 @@ module vga_bitchange(
 	 else if (Grid == 1)
 	   begin
 		rgb = BLACK; // grid
-        if ((SW0 == 1) && (Square1 == 1) && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
-           rgb = BLUE;
-		if ((SW1 == 1) && (Square2 == 1) && !SW0 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
-           rgb = BLUE;
-		if ((SW2 == 1) && (Square3 == 1) && !SW0 && !SW1 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
-           rgb = BLUE;
-		if ((SW3 == 1) && (Square4 == 1) && !SW0 && !SW1 && !SW2 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
-           rgb = BLUE;
-		if ((SW4 == 1) && (Square5 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
-           rgb = BLUE;
-		if ((SW5 == 1) && (Square6 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
-           rgb = BLUE;
-		if ((SW6 == 1) && (Square7 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
-           rgb = BLUE;
-		if ((SW7 == 1) && (Square8 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
-           rgb = BLUE;
-		if ((SW8 == 1) && (Square9 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
-           rgb = BLUE;
-		if ((SW9 == 1) && (Square10 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
-           rgb = BLUE;
-		if ((SW10 == 1) && (Square11 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW11 && !SW12 && !SW13 && !SW14 && !SW15)
-           rgb = BLUE;
-		if ((SW11 == 1) && (Square12 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW12 && !SW13 && !SW14 && !SW15)
-           rgb = BLUE;
-		if ((SW12 == 1) && (Square13 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW13 && !SW14 && !SW15)
-           rgb = BLUE;
-		if ((SW13 == 1) && (Square14 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW14 && !SW15)
-           rgb = BLUE;
-		if ((SW14 == 1) && (Square15 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW15)
-           rgb = BLUE;
-		if ((SW15 == 1) && (Square16 == 1) && !SW0 && !SW1 && !SW2 && !SW3 && !SW4 && !SW5 && !SW6 && !SW7 && !SW8 && !SW9 && !SW10 && !SW11 && !SW12 && !SW13 && !SW14)
-           rgb = BLUE;
-		
+        if (Square1 && Selected == 5'd1)
+           begin
+		   rgb = BLUE;
+		   end
+		else if (Square2 && Selected == 5'd2)
+           begin
+		   rgb = BLUE;
+		   end
+		else if (Square3 && Selected == 5'd3)
+           begin
+		   rgb = BLUE;
+		   end
+		else if (Square4 && Selected == 5'd4)
+           begin
+		   rgb = BLUE;
+		   end
+		else if (Square5 && Selected == 5'd5)
+           begin
+		   rgb = BLUE;
+		   end
+		else if (Square6 && Selected == 5'd6)
+           begin
+		   rgb = BLUE;
+		   end
+		else if (Square7 && Selected == 5'd7)
+           begin
+		   rgb = BLUE;
+		   end
+		else if (Square8 && Selected == 5'd8)
+           begin
+		   rgb = BLUE;
+		   end
+		else if (Square9 && Selected == 5'd9)
+           begin
+		   rgb = BLUE;
+		   end
+		else if (Square10 && Selected == 5'd10)
+           begin
+		   rgb = BLUE;
+		   end
+		else if (Square11 && Selected == 5'd11)
+           begin
+		   rgb = BLUE;
+		   end
+		else if (Square12 && Selected == 5'd12)
+           begin
+		   rgb = BLUE;
+		   end
+		else if (Square13 && Selected == 5'd13)
+           begin
+		   rgb = BLUE;
+		   end
+		else if (Square14 && Selected == 5'd14)
+           begin
+		   rgb = BLUE;
+		   end
+		else if (Square15 && Selected == 5'd15)
+           begin
+		   rgb = BLUE;
+		   end
+		else if (Square16 && Selected == 5'd16)
+           begin
+		   rgb = BLUE;
+		   end
        end
 	 else
 		rgb = PURPLE; // background color
-
+	 if (Done && Grid)
+		rgb = PURPLE;
+	end
 	
-	always@ (posedge clk)
+	reg [3:0] random_num = 4'b1011;
+	always @(posedge clk)
+	begin
+		random_num <= {random_num[2:0], random_num[3] ^ random_num[2]};
+	end
+
+	always @(posedge clk)
+	begin
+		Selected <= switch_selected;
+		if (PickSquare)
 		begin
-		MoleSpeed = MoleSpeed + 50'd1;
-		if (MoleSpeed >= 50'd500000) //500 thousand
-			begin
-			MoleY = MoleY + 10'd1;
-			MoleSpeed = 50'd0;
-			if (MoleY == 10'd779)
-				begin
-				MoleY = 10'd0;
-				end
-			end
+			MoleSquare = random_num + 1;
+			case (MoleSquare)
+				5'd1:  {MoleX, MoleY} = {10'd278, 10'd60};
+				5'd2:  {MoleX, MoleY} = {10'd395, 10'd60};
+				5'd3:  {MoleX, MoleY} = {10'd512, 10'd60};
+				5'd4:  {MoleX, MoleY} = {10'd629, 10'd60};
+				5'd5:  {MoleX, MoleY} = {10'd278, 10'd177};
+				5'd6:  {MoleX, MoleY} = {10'd395, 10'd177};
+				5'd7:  {MoleX, MoleY} = {10'd512, 10'd177};
+				5'd8:  {MoleX, MoleY} = {10'd629, 10'd177};
+				5'd9:  {MoleX, MoleY} = {10'd278, 10'd294};
+				5'd10: {MoleX, MoleY} = {10'd395, 10'd294};
+				5'd11: {MoleX, MoleY} = {10'd512, 10'd294};
+				5'd12: {MoleX, MoleY} = {10'd629, 10'd294};
+				5'd13: {MoleX, MoleY} = {10'd278, 10'd411};
+				5'd14: {MoleX, MoleY} = {10'd395, 10'd411};
+				5'd15: {MoleX, MoleY} = {10'd512, 10'd411};
+				5'd16: {MoleX, MoleY} = {10'd629, 10'd411};
+			endcase
+			PickSquare <= 0;
+			reset <= 1;
 		end
 
-	always@ (posedge clk)
-		if ((reset == 1'b0) && (button == 1'b1) && (hCount >= 10'd144) && (hCount <= 10'd784) && (MoleY >= 10'd400) && (MoleY <= 10'd475))
-			begin
-			score = score + 16'd1;
-			reset = 1'b1;
-			end
-		else if (MoleY <= 10'd20)
-			begin
-			reset = 1'b0;
-			end
+		else if (!reset && Selected == MoleSquare && button && !Done)
+		begin
+			score <= score + 1;
+			count_Mole <= count_Mole + 1;
+			PickSquare <= 1;
+			reset <= 1;
+		end
+		else if (!reset && Selected != MoleSquare && button && !Done && (Selected != 0))
+		begin
+			PickSquare <= 1;
+			reset <= 1;
+			count_Mole <= count_Mole + 1;
+		end
+		else if (Selected == 0)
+		begin
+			reset <= 0;
+		end
+		if (count_Mole == 25)
+		begin
+			Done <= 1;
+		end
+		if (Done && button && !reset)
+		begin
+			Done <= 0;
+			score <= 0;
+			count_Mole <= 0;
+		end
+	end
+
 
 	assign Grid = (Square1 || Square2 || Square3 || Square4 || Square5 || Square6 || Square7 || Square8 || Square9 || 
 					Square10 || Square11 || Square12 || Square13 || Square14 || Square15 || Square16) ? 1 : 0;
@@ -174,8 +264,8 @@ module vga_bitchange(
 	assign Square14 = (hCount > 10'd345 && hCount < 10'd460) && (vCount > 10'd391 && vCount < 10'd506);
 	assign Square15 = (hCount > 10'd462 && hCount < 10'd577) && (vCount > 10'd391 && vCount < 10'd506);
 	assign Square16 = (hCount > 10'd579 && hCount < 10'd694) && (vCount > 10'd391 && vCount < 10'd506);
-
-	assign Mole = ((hCount >= 10'd340) && (hCount < 10'd380)) &&
+	
+	assign Mole = ((hCount >= MoleX) && (hCount <= MoleX + 10'd40)) &&
 				   ((vCount >= MoleY) && (vCount <= MoleY + 10'd40)) ? 1 : 0;
 	
 endmodule
