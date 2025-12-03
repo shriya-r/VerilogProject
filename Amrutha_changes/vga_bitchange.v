@@ -54,6 +54,7 @@ module vga_bitchange(
 	parameter PINK  = 12'b1111_0011_1100;
 	parameter YELLOW  = 12'b1111_1100_0001;
 	parameter LIGHT_PINK = 12'b1110_1101_1111;
+	parameter WHITE = 12'b1111_1111_1111_1111;
 	
 	reg [31:0] timeout_counter;
 	parameter TIMEOUT_VALUE = 32'd500000000;
@@ -61,6 +62,7 @@ module vga_bitchange(
 	wire Grid;
 	wire Mole;
 	wire circle_pattern;
+	wire start_button;
 	
 	wire ConfettiPink;
 	wire ConfettiYellow;
@@ -127,7 +129,12 @@ module vga_bitchange(
 		else
 		begin
 			if (!game_started) // start screen logic
-				rgb = YELLOW;
+			begin
+				if (start_button == 1)
+					rgb = YELLOW;
+				else
+					rgb = BLACK;
+			end
 			
 			else if (!Done) // game in progress logic
 			begin
@@ -318,6 +325,8 @@ module vga_bitchange(
 	assign Square16 = (hCount > 10'd579 && hCount < 10'd694) && (vCount > 10'd391 && vCount < 10'd506);
 	
 	assign Mole = ((hCount >= (MoleX - 10'd35)) && (hCount <= (MoleX + 10'd35))) && ((vCount >= (MoleY - 10'd35)) && (vCount <= (MoleY + 10'd35))) ? 1 : 0;
+	
+	assign start_button = ((hCount >= 10'd406) && (hCount <= 10'd516)) && ((vCount >= 10'd218) && (vCount <= 10'd328)) ? 1 : 0;
 	
 	assign ConfettiPink = (((hCount >= 10'd228) && (hCount <= 10'd238)) || ((hCount >= 10'd348) && (hCount <= 10'd358)) ||
 				   ((hCount >= 10'd478) && (hCount <= 10'd488)) || ((hCount >= 10'd598) && (hCount <= 10'd608))) &&
