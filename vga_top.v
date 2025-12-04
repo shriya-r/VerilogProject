@@ -1,13 +1,13 @@
 `timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
-// Company: EE354
-// Engineer: Arda Caliskan
+// Company: EE354 Fall 2025 Final Project
+// Engineer: Shriya Rajesh, Amrutha Challa
 // 
 // Create Date:    12:18:00 12/14/2017 
 // Design Name: 
 // Module Name:    vga_top 
 //
-// Date: 11/11/2024
+// Date: 12/03/2025
 // Author: Arda Caliskan
 // Description: Port from NEXYS4 to A7
 //////////////////////////////////////////////////////////////////////////////////
@@ -69,3 +69,4 @@ module vga_top(
 	assign {QuadSpiFlashCS} = 1'b1;
 
 endmodule
+
